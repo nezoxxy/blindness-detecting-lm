@@ -1,0 +1,41 @@
+# ══════════════════════════════════════════════════════════════
+#  Blindness Detecting LM — Central Configuration
+# ══════════════════════════════════════════════════════════════
+
+data:
+  train_csv: "data/train/train.csv"
+  train_dir: "data/train"
+  test_dir:  "data/test"
+  image_size: 224
+  num_workers: 4
+
+model:
+  backbone: "efficientnet_b3"
+  pretrained: true
+  num_classes: 5
+  drop_rate: 0.3
+
+training:
+  epochs: 60                    # ещё 60 эпох — B4 не раскрылся
+  batch_size: 16                # ↓ меньше batch из-за большего изображения
+  learning_rate: 0.00003        # пониженный LR для дообучения
+  weight_decay: 0.00001
+  scheduler: "cosine"
+  freeze_layers: 0
+  use_weighted_loss: true
+  label_smoothing: 0.1          # NEW: APTOS имеет шумные метки
+  amp: true
+  seed: 42
+  # Дообучить с существующего чекпоинта
+  resume_from: "models/checkpoints/best_model_v2.pth"
+
+paths:
+  model_save_dir: "models/checkpoints"
+  best_model: "models/checkpoints/best_model.pth"
+
+classes:
+  0: "No DR"
+  1: "Mild"
+  2: "Moderate"
+  3: "Severe"
+  4: "Proliferative DR"
